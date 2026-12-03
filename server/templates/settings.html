@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>PictureDiaShow · Einstellungen</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/app.css">
+  <script defer src="/static/common.js"></script>
+  <script defer src="/static/settings.js"></script>
+</head>
+<body class="settings-page">
+  <div class="settings-shell">
+    <header class="settings-header">
+      <a class="brand" href="/slideshow">PictureDiaShow<span>IM HEIMNETZ</span></a>
+      <a class="button quiet" href="/slideshow" target="_blank" rel="noopener">Diashow öffnen</a>
+    </header>
+    <main>
+      <div class="intro"><p class="eyebrow">DEINE BILDER. DEIN MOMENT.</p>
+        <h1>So läuft deine Diashow.</h1>
+        <p>Wähle deine Bilder und das passende Tempo. Gespeicherte Änderungen werden direkt auf dem Fernseher übernommen.</p>
+      </div>
+      <div id="load-error" class="notice error" role="alert" hidden></div>
+      <form id="settings-form">
+        <fieldset id="settings-fields" disabled>
+          <section class="card" aria-labelledby="folder-heading">
+            <div class="section-heading"><span class="section-symbol" aria-hidden="true">▤</span>
+              <div><h2 id="folder-heading">Bilderordner</h2><p>Durchsuche die Ordner auf deinem NAS.</p></div>
+            </div>
+            <div class="selected-folder"><span class="field-label">Ausgewählt</span><strong id="selected-folder">Wird geladen …</strong></div>
+            <div class="folder-browser">
+              <div class="browser-heading"><button type="button" id="folder-up" class="quiet">Übergeordneter Ordner</button><button type="button" id="select-folder">Diesen Ordner wählen</button></div>
+              <p id="browse-path" class="browse-path"></p>
+              <ul id="folder-list" class="folder-list" aria-label="Unterordner"></ul>
+              <p id="folder-message" class="muted" role="status"></p>
+            </div>
+            <label class="toggle-row"><span><strong>Unterordner einbeziehen</strong><small>Alle Bilder unterhalb des ausgewählten Ordners verwenden.</small></span><input id="recursive" type="checkbox" checked></label>
+          </section>
+          <section class="card" aria-labelledby="playback-heading">
+            <div class="section-heading"><span class="section-symbol" aria-hidden="true">◷</span>
+              <div><h2 id="playback-heading">Wiedergabe</h2><p>Zufällige Reihenfolge. Jedes Bild einmal pro Durchlauf.</p></div>
+            </div>
+            <label class="delay-row" for="delay"><span><strong>Anzeigedauer</strong><small>Zeit pro Bild, sobald es angezeigt wird.</small></span>
+              <select id="delay"><option value="1">1 Sekunde</option><option value="2">2 Sekunden</option><option value="3" selected>3 Sekunden</option><option value="5">5 Sekunden</option><option value="7">7 Sekunden</option><option value="10">10 Sekunden</option></select>
+            </label>
+            <label class="toggle-row"><span><strong>Bildpfad anzeigen</strong><small>Den vollständigen NAS-Pfad dauerhaft am unteren Bildrand einblenden.</small></span><input id="show-path" type="checkbox" checked></label>
+            <div class="path-preview"><span>Vorschau der Pfadanzeige</span><p id="path-preview">FRITZ.NAS/Bilder/Foto.jpg</p></div>
+          </section>
+        </fieldset>
+        <div class="save-bar"><p id="save-status" role="status" aria-live="polite">Einstellungen werden geladen …</p><button id="save" class="primary" type="submit" disabled>Speichern &amp; anwenden</button></div>
+      </form>
+      <section class="library-status" aria-label="Bildbibliothek"><div><span class="eyebrow">BILDBIBLIOTHEK</span><p id="library-status">Verbindung wird hergestellt …</p></div><div class="library-actions"><button id="reload-settings" class="quiet" type="button">Einstellungen neu laden</button><button id="refresh-library" class="quiet" type="button">Bilder neu einlesen</button></div></section>
+      <footer>Alle Bilder und Einstellungen bleiben in deinem Heimnetz.</footer>
+    </main>
+  </div>
+</body>
+</html>

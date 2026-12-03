@@ -1,0 +1,22 @@
+[Unit]
+Description=PictureDiaShow Docker Compose launcher
+Requires=docker.service
+Wants=network-online.target
+After=network-online.target docker.service
+RequiresMountsFor=/mnt/fritz
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/PictureDiaShow
+# Replace both NAS paths if your mount or picture directory differs.
+ExecStartPre=/usr/bin/findmnt --types cifs --target /mnt/fritz
+ExecStartPre=/usr/bin/test -d /mnt/fritz/SSD/Bilder
+# Recreate to correct any earlier Docker autostart before the NAS was mounted.
+ExecStart=/usr/bin/docker compose up -d --force-recreate --wait --no-build
+ExecStop=/usr/bin/docker compose stop
+TimeoutStartSec=120
+TimeoutStopSec=45
+
+[Install]
+WantedBy=multi-user.target

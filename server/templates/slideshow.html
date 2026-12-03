@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>PictureDiaShow · Diashow</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/app.css">
+  <script defer src="/static/common.js"></script>
+  <script defer src="/static/playlist.js"></script>
+  <script defer src="/static/slideshow.js"></script>
+</head>
+<body class="slideshow">
+  <main id="stage" aria-label="Diashow">
+    <img id="photo" class="photo" alt="">
+  </main>
+  <nav id="controls" class="player-controls" aria-label="Diashow-Steuerung">
+    <span class="player-brand">PictureDiaShow</span>
+    <div class="player-actions">
+      <button id="previous" type="button">Zurück</button>
+      <button id="pause" type="button" aria-pressed="false">Pause</button>
+      <button id="next" type="button">Weiter</button>
+      <button id="fullscreen" type="button">Vollbild</button>
+      <a class="button" href="/settings" target="_blank" rel="noopener">Einstellungen</a>
+    </div>
+    <span id="counter" class="counter"></span>
+  </nav>
+  <section id="message" class="player-message" role="status" aria-live="polite">
+    <p id="message-text">Verbindung zur Diashow wird hergestellt …</p>
+    <button id="retry" type="button" hidden>Erneut versuchen</button>
+  </section>
+  <div id="paused-label" class="paused-label" hidden>Pausiert</div>
+  <div id="image-path" class="image-path"></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

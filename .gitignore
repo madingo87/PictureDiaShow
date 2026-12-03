@@ -5,3 +5,9 @@ bin/
 
 .vs
 .cache
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.local/
+*.pyc
